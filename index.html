@@ -83,7 +83,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f
 .close{width:46px;height:46px;border-radius:8px;border:0;background:var(--sky);font:400 28px/1 var(--sans);color:var(--navy);cursor:pointer}
 
 /* hero: real course photo, giant wordmark on the horizon, Colline cut out in front; layers drift at different depths */
-.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - var(--nav)),920px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#6f8f4f;--px:0;--py:0;--sy:0px;isolation:isolate}
+.hero{position:relative;overflow:hidden;margin-top:calc(-1*var(--nav));min-height:min(100svh,996px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#6f8f4f;--px:0;--py:0;--sy:0px;isolation:isolate}
 .scene{position:absolute;inset:0;cursor:pointer}
 .layer{position:absolute;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .bg{inset:-3%;transform:translate3d(calc(var(--px)*-10px),calc(var(--py)*-6px + var(--sy)*.35),0)}
@@ -101,7 +101,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f
 .golfer img{position:relative;height:100%;width:auto;object-fit:contain;animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
 .golfer::before{content:"";position:absolute;left:-12%;right:22%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#1a2410aa,#1a241000);filter:blur(4px)}
 @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.replay{position:absolute;z-index:6;right:max(4vw,16px);top:20px;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--navy);font:600 13px/1 var(--sans);cursor:pointer;transition:background .2s,transform .2s}
+.replay{position:absolute;z-index:6;right:max(4vw,16px);top:calc(var(--nav) + 20px);display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--navy);font:600 13px/1 var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .replay:hover{background:#fff}
 .replay:active{transform:scale(.96)}
 .replay i{width:18px;height:18px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;font-size:11px}
@@ -130,7 +130,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f
 @keyframes marq{to{transform:translateX(-100%)}}
 
 /* motion and touch */
-header{transition:box-shadow .3s}
+header{transition:box-shadow .3s,background-color .35s,border-color .35s}
+header .mark,header .links a,header .menu-btn,header .nav>.btn{transition:color .35s,background-color .35s}
+header.over{background:linear-gradient(180deg,#0c1d3a66,#0c1d3a00) border-box no-repeat;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent;box-shadow:none}
+header.over .mark,header.over .links a{color:#fff}
+header.over .mark small{color:#ffffffcc}
+header.over .flag{background:#fff}
+header.over .links a{text-shadow:0 1px 10px #0c1d3a66;background-image:linear-gradient(#fff,#fff)}
+header.over .nav>.btn{background:#fff;color:var(--navy)}
+header.over .nav>.btn .arr{background:var(--navy);color:#fff}
+header.over .menu-btn{background:#fff;color:var(--navy)}
+body.at-top::before{background:transparent}
 header.lifted{box-shadow:0 10px 30px -18px #0c1d3a55}
 .links a.on{background-size:100% 2px}
 .btn:active{transform:scale(.97)}
@@ -258,14 +268,14 @@ footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space
 @media(max-width:980px){.links,.nav>.btn{display:none}.menu-btn{display:grid}}
 @media(max-width:899px){
 .hero{display:block;min-height:0;background:var(--navy)}
-.scene{bottom:auto;height:min(78svh,640px,175vw);overflow:hidden}
+.scene{bottom:auto;height:calc(min(78svh,640px,175vw) + var(--nav));overflow:hidden}
 .bg{inset:-2% -2% -2% -2%}
 .bg img{object-position:44% 50%}
 .word{top:52%;font-size:30vw}
 .golfer{right:10%;bottom:22%;height:62%}
-.hero-fade{inset:0 0 auto;height:min(78svh,640px,175vw);background:linear-gradient(180deg,#0c1d3a00 62%,#0c1d3a8c 84%,var(--navy))}
-.hero-inner{grid-template-columns:1fr;gap:18px;padding-top:calc(min(78svh,640px,175vw) - 150px)}
-.replay{top:14px}
+.hero-fade{inset:0 0 auto;height:calc(min(78svh,640px,175vw) + var(--nav));background:linear-gradient(180deg,#0c1d3a00 62%,#0c1d3a8c 84%,var(--navy))}
+.hero-inner{grid-template-columns:1fr;gap:18px;padding-top:calc(min(78svh,640px,175vw) + var(--nav) - 150px)}
+.replay{top:calc(var(--nav) + 14px)}
 .quick{justify-self:stretch;width:100%}
 .ph2,.part-top,.contact .wrap{grid-template-columns:1fr}
 .ph2 p{justify-self:start}
@@ -300,7 +310,7 @@ form{grid-template-columns:1fr}
 
 
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="over">
   <nav class="nav" aria-label="Main">
     <a class="mark" href="#top" aria-label="65GROSS, back to top"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b><small>Golf · Business · Lifestyle</small></span></a>
     <ul class="links">
@@ -569,7 +579,8 @@ form{grid-template-columns:1fr}
 
   // Header lifts once the page scrolls; nav marks the section in view
   const head = document.querySelector('header');
-  const onScroll = () => head.classList.toggle('lifted', scrollY > 8);
+  const onScroll = () => { const over = hero.getBoundingClientRect().bottom > head.offsetHeight + 40; head.classList.toggle('over', over); document.body.classList.toggle('at-top', over); head.classList.toggle('lifted', !over && scrollY > 8); };
+  addEventListener('resize', onScroll);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const navLinks = [...document.querySelectorAll('.links a')];
   const secIO = new IntersectionObserver(es => es.forEach(en => {
