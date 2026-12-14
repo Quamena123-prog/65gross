@@ -97,25 +97,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f
 .tracer .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .tracer.go .draw{animation:trace 2.1s cubic-bezier(.25,.6,.25,1) forwards}
 @keyframes trace{to{stroke-dashoffset:0}}
-.golfer{z-index:3;right:19%;bottom:13%;height:71%;aspect-ratio:534/1073;pointer-events:none;transform:translate3d(calc(var(--px)*8px),calc(var(--py)*4px + var(--sy)*.06),0)}
-.golfer{animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
-.golfer img{position:relative;height:100%;width:auto;object-fit:contain}
-.golfer .body{transform-origin:50% 100%}
-.swinging .golfer .body{animation:swing 1.05s cubic-bezier(.3,.1,.2,1) both}
-@keyframes swing{0%{transform:none;filter:none}22%{transform:translateX(5px) rotate(-1.6deg) scaleX(.985)}38%{transform:translateX(-6px) rotate(1.4deg) scaleX(1.02);filter:blur(1.6px)}52%{transform:translateX(2px) rotate(-.6deg);filter:blur(.6px)}70%{transform:rotate(.25deg);filter:none}100%{transform:none;filter:none}}
-.swoosh{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.swoosh path{fill:none;stroke:url(#swg);stroke-width:26;stroke-linecap:round;opacity:0;filter:blur(3px) drop-shadow(0 0 10px #a9d8f3)}
-.swinging .swoosh path{animation:whip 1.05s cubic-bezier(.55,0,.35,1) both}
-@keyframes whip{0%{stroke-dashoffset:var(--sl);opacity:0}18%{opacity:.0;stroke-dashoffset:var(--sl)}24%{opacity:.95}48%{stroke-dashoffset:0;opacity:.85}75%{stroke-dashoffset:calc(var(--sl)*-1);opacity:0}100%{opacity:0;stroke-dashoffset:calc(var(--sl)*-1)}}
-.ball{position:absolute;z-index:3;width:clamp(9px,.85vw,14px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 45%,#dfe6ea 70%,#b9c2c8);box-shadow:0 2px 3px #1a24104d;transform:translate(-50%,-50%);transition:opacity .4s}
-.ball.gone{opacity:0;transition:none}
-.flash{position:absolute;z-index:3;width:70px;height:70px;border-radius:50%;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,#fff 0,#ffffffaa 25%,#a9d8f300 70%);opacity:0;pointer-events:none}
-.flash.pop{animation:pop .45s ease-out}
-@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
-.shake{animation:shake .28s linear}
-@keyframes shake{0%,100%{transform:none}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,0)}}
+.golfer{z-index:3;right:19%;bottom:4%;height:76%;aspect-ratio:534/1073;pointer-events:none;transform:translate3d(calc(var(--px)*8px),calc(var(--py)*4px + var(--sy)*.06),0)}
+.golfer img{position:relative;height:100%;width:auto;object-fit:contain;animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
 .golfer::before{content:"";position:absolute;left:-12%;right:22%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#1a2410aa,#1a241000);filter:blur(4px)}
-@keyframes rise{from{translate:0 24px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .replay{position:absolute;z-index:6;right:max(4vw,16px);top:20px;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--navy);font:600 13px/1 var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .replay:hover{background:#fff}
 .replay:active{transform:scale(.96)}
@@ -349,13 +334,10 @@ form{grid-template-columns:1fr}
       <div class="layer word"><span style="--i:0">6</span><span style="--i:1">5</span><span style="--i:2">G</span><span style="--i:3">R</span><span style="--i:4">O</span><span style="--i:5">S</span><span style="--i:6">S</span></div>
       <svg class="tracer" id="tracer"><path class="draw" id="arc" d=""/></svg>
       <!-- IMAGE SLOT: Colline cutout (img/colline-cut.webp, transparent background) -->
-      <div class="layer golfer" id="golfer"><img class="body" src="img/colline-cut.webp" alt="">
-        <svg class="swoosh" viewBox="0 0 534 1073" preserveAspectRatio="none"><defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#a9d8f3"/></linearGradient></defs><path id="swPath" d="M600,40 C760,420 470,1010 150,1052 C-90,1080 -170,640 -40,330 C40,140 300,120 520,228"/></svg>
-      </div>
-      <i class="ball" id="ball" aria-hidden="true"></i><i class="flash" id="flash" aria-hidden="true"></i>
+      <div class="layer golfer" id="golfer"><img src="img/colline-cut.webp" alt=""></div>
     </div>
     <div class="hero-fade" aria-hidden="true"></div>
-    <button class="replay" id="replay" type="button"><i aria-hidden="true">&#9654;</i>Take the shot</button>
+    <button class="replay" id="replay" type="button"><i aria-hidden="true">&#9654;</i>Replay the shot</button>
     <div class="hero-inner">
       <div>
         <p class="brandline">Golf. Business. Lifestyle.</p>
@@ -553,37 +535,20 @@ form{grid-template-columns:1fr}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('top'), arc = document.getElementById('arc'), tracer = document.getElementById('tracer'), golfer = document.getElementById('golfer');
 
-  // The shot: Colline coils and swings, a speed trail whips through the ball, the ball launches and the tracer follows it down the fairway
-  const ball = document.getElementById('ball'), flash = document.getElementById('flash'), scene = document.getElementById('scene'), sw = document.getElementById('swPath');
-  sw.style.setProperty('--sl', Math.ceil(sw.getTotalLength()));
-  const ballPos = () => { const H = hero.getBoundingClientRect(), G = golfer.getBoundingClientRect(); return [G.left - H.left + G.width * .22, G.bottom - H.top - G.height * .012]; };
+  // Ball-flight tracer: from the ball at Colline's feet, high over the wordmark, down to the flag
   const drawArc = () => {
     const H = hero.getBoundingClientRect(), G = golfer.getBoundingClientRect(), m = innerWidth < 900;
-    const [x0, y0] = ballPos();
-    ball.style.left = flash.style.left = x0 + 'px'; ball.style.top = flash.style.top = y0 + 'px';
+    const x0 = G.left - H.left + G.width * .18, y0 = G.bottom - H.top - G.height * .01;
     const x2 = H.width * (m ? .46 : .45), y2 = H.height * (m ? .66 : .70);
     const cx = x0 - (x0 - x2) * .25, cy = G.top - H.top - G.height * (m ? .55 : .7);
     arc.setAttribute('d', `M${x0},${y0} Q${cx},${cy} ${x2},${y2}`);
     arc.style.setProperty('--len', Math.ceil(arc.getTotalLength()) + 2);
   };
-  let busy = false, timers = [];
-  const shoot = () => {
-    if (busy) return; busy = true; timers.forEach(clearTimeout); timers = [];
-    tracer.classList.remove('go'); ball.classList.remove('gone');
-    if (reduce) { ball.classList.add('gone'); tracer.classList.add('go'); busy = false; return; }
-    hero.classList.remove('swinging'); void hero.offsetWidth; hero.classList.add('swinging');
-    timers.push(setTimeout(() => {                       // impact
-      ball.classList.add('gone'); flash.classList.remove('pop'); void flash.offsetWidth; flash.classList.add('pop');
-      scene.classList.remove('shake'); void scene.offsetWidth; scene.classList.add('shake');
-      void tracer.getBoundingClientRect(); tracer.classList.add('go');
-    }, 400));
-    timers.push(setTimeout(() => { hero.classList.remove('swinging'); busy = false; }, 1100));
-    timers.push(setTimeout(() => { if (!busy) ball.classList.remove('gone'); tracer.classList.remove('go'); }, 4200)); // re-tee for the next shot
-  };
+  const shoot = () => { if (reduce) { tracer.classList.add('go'); return; } tracer.classList.remove('go'); void tracer.getBoundingClientRect(); tracer.classList.add('go'); };
   const heroRO = new ResizeObserver(drawArc); heroRO.observe(hero);
-  setTimeout(shoot, 900);
+  setTimeout(shoot, 700);
   document.getElementById('replay').addEventListener('click', shoot);
-  scene.addEventListener('click', shoot);
+  document.getElementById('scene').addEventListener('click', shoot);
 
   // Depth: layers follow the pointer on desktop and drift with scroll everywhere
   if (!reduce) {
