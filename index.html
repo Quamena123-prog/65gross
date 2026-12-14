@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1d3a">
+<meta property="og:title" content="65GROSS | Golf. Business. Lifestyle.">
+<meta property="og:description" content="A luxury golf and lifestyle platform connecting premium brands, ambitious business personalities and exceptional golf experiences.">
+<meta property="og:image" content="img/hero-bg.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230c1d3a%22/%3E%3Crect x=%229%22 y=%226%22 width=%223%22 height=%2220%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 6l11 5-11 5z%22 fill=%22%23a9d8f3%22/%3E%3C/svg%3E">
+<title>65GROSS | Golf. Business. Lifestyle.</title>
+<meta name="description" content="65GROSS: a luxury golf and lifestyle platform connecting premium brands, ambitious business personalities and exceptional golf experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@400;600;800;900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-bg.webp" imagesrcset="img/hero-bg-sm.webp 1200w, img/hero-bg.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/colline-cut.webp">
+<style>
+/* VOICE occasion: a private golf club's own site, confident and quiet
+   IDEA the club yearbook cover: a giant condensed wordmark on the horizon behind the player, photos dissolving into the page
+   PICTURE Colline mid-swing, his cutout in front of a huge 65GROSS, the photo fading into a sky-blue field
+   COLOUR white ground, navy ink #0c1d3a, signature sky blue #a9d8f3 + tint #e8f4fc, greens only from photos
+   TYPE Sofia Sans Extra Condensed 800 uppercase for display + Sofia Sans for nav and body
+   LAYOUT laptop: full-bleed course hero, headline bottom-left, quick-inquiry card bottom-right; phone: scene then copy on navy */
+:root{color-scheme:light;--bg:#fff;--ink:#0c1d3a;--ink2:#4a5874;--mute:#7d889c;--sky:#a9d8f3;--sky-d:#6fb6e4;--tint:#e8f4fc;--tint2:#f3f8fb;--navy:#0c1d3a;--navy2:#132a50;--line:#0c1d3a1a;--cond:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",sans-serif;--sans:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--g:max(4vw,16px,env(safe-area-inset-left,0px));--gr:max(4vw,16px,env(safe-area-inset-right,0px));--nav:76px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0}
+h2{font-size:clamp(56px,8vw,112px)}
+h3{font-size:clamp(34px,3.4vw,48px)}
+p{margin:0 0 1em;max-width:60ch}
+.wrap{max-width:1360px;margin-inline:auto}
+.band{padding:clamp(56px,7vw,112px) var(--gr) clamp(56px,7vw,112px) var(--g)}
+.lead{font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);margin:0 0 18px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 8px 0 20px;border-radius:8px;font:600 16px/1 var(--sans);text-decoration:none;border:0;transition:background .2s,color .2s;white-space:nowrap;cursor:pointer}
+.btn .arr{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;font-size:17px;transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy .arr{background:var(--sky);color:var(--navy)}
+.btn.navy:hover{background:var(--navy2)}
+.btn.sky{background:var(--sky);color:var(--navy)}
+.btn.sky .arr{background:var(--navy);color:#fff}
+.btn.sky:hover{background:#c4e5f8}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost .arr{background:var(--tint)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.plain{padding-right:20px}
+:focus-visible{outline:3px solid var(--sky-d);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;z-index:60}
+.skip:focus{top:12px}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:41}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#fffffff2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:var(--nav);display:flex;align-items:center;gap:36px;padding:0 var(--gr) 0 var(--g);max-width:1440px;margin-inline:auto}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:var(--ink)}
+.flag{width:6px;height:30px;background:var(--navy);position:relative}
+.flag::after{content:"";position:absolute;left:6px;top:0;border-left:14px solid var(--sky-d);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.mark span{display:flex;flex-direction:column;margin-left:12px}
+.mark b{font:900 27px/.9 var(--cond);letter-spacing:.01em}
+.mark small{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-weight:500;font-size:16px;padding:8px 0;background:linear-gradient(var(--sky-d),var(--sky-d)) left bottom/0 2px no-repeat;transition:background-size .25s}
+.links a:hover{background-size:100% 2px}
+.nav .btn{min-height:44px}
+.nav .btn .arr{width:30px;height:30px}
+.menu-btn{display:none;width:46px;height:46px;border:0;border-radius:8px;background:var(--navy);cursor:pointer;color:#fff;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.drawer{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--g);display:flex;flex-direction:column}
+.drawer .top{display:flex;align-items:center;justify-content:space-between;height:52px}
+.drawer .mark{color:#fff}
+.drawer .flag{background:#fff}
+.drawer ul{list-style:none;margin:auto 0;padding:0}
+.drawer li a{display:block;font:800 clamp(52px,15vw,80px)/1 var(--cond);text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff22}
+.drawer li a:hover{color:var(--sky)}
+.drawer .btn{align-self:stretch;margin-top:24px}
+.close{width:46px;height:46px;border-radius:8px;border:0;background:var(--sky);font:400 28px/1 var(--sans);color:var(--navy);cursor:pointer}
+
+/* hero: real course photo, giant wordmark on the horizon, Colline cut out in front; layers drift at different depths */
+.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - var(--nav)),920px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#6f8f4f;--px:0;--py:0;--sy:0px;isolation:isolate}
+.scene{position:absolute;inset:0;cursor:pointer}
+.layer{position:absolute;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.bg{inset:-3%;transform:translate3d(calc(var(--px)*-10px),calc(var(--py)*-6px + var(--sy)*.35),0)}
+.bg img{position:absolute;inset:0;object-position:50% 50%;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
+.word{left:0;right:0;top:29%;z-index:1;text-align:center;font:900 clamp(120px,23.4vw,420px)/.78 var(--cond);letter-spacing:-.005em;color:#fff;white-space:nowrap;pointer-events:none;user-select:none;transform:translate3d(calc(var(--px)*-22px),calc(var(--py)*-10px + var(--sy)*.18),0);text-shadow:0 2px 30px #0c1d3a1a}
+.word span{display:inline-block;animation:up 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.tracer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.tracer path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--sky)) drop-shadow(0 0 12px #a9d8f3aa)}
+.tracer .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.tracer.go .draw{animation:trace 2.1s cubic-bezier(.25,.6,.25,1) forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.golfer{z-index:3;right:19%;bottom:4%;height:76%;aspect-ratio:534/1073;pointer-events:none;transform:translate3d(calc(var(--px)*8px),calc(var(--py)*4px + var(--sy)*.06),0)}
+.golfer img{position:relative;height:100%;width:auto;object-fit:contain;animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
+.golfer::before{content:"";position:absolute;left:-12%;right:22%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#1a2410aa,#1a241000);filter:blur(4px)}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.replay{position:absolute;z-index:6;right:max(4vw,16px);top:20px;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--navy);font:600 13px/1 var(--sans);cursor:pointer;transition:background .2s,transform .2s}
+.replay:hover{background:#fff}
+.replay:active{transform:scale(.96)}
+.replay i{width:18px;height:18px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;font-size:11px}
+.hero-fade{position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,#0c1d3a00,#0c1d3a40 45%,#0c1d3aa6);z-index:4;pointer-events:none}
+.hero h1,.hero .brandline,.hero .pos{text-shadow:0 2px 18px #0c1d3a66}
+.hero-inner{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end;padding:0 var(--gr) clamp(24px,3vw,40px) var(--g);max-width:1440px;margin-inline:auto;width:100%}
+.brandline{font:700 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;color:#fff}
+.hero h1{font-size:clamp(44px,4.6vw,72px);max-width:11em;margin-bottom:14px;color:#fff}
+.hero .pos{font-size:clamp(15px,1.15vw,17px);line-height:1.5;max-width:36em;margin:0 0 20px;color:#ffffffe6}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.quick{justify-self:end;width:min(100%,520px);background:#fff;color:var(--ink);border-radius:12px;padding:8px;display:grid;grid-template-columns:1fr auto;gap:8px;box-shadow:0 18px 50px -20px #0008}
+.quick label{display:block;padding:9px 12px 0;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.quick select{border:0;background:transparent;font:700 16px/1.2 var(--sans);color:var(--ink);padding:6px 12px 10px;width:100%;min-height:0;cursor:pointer}
+.quick select:focus{box-shadow:none}
+.quick .sel{border-radius:8px;background:var(--tint2)}
+.quick .btn{height:100%;min-height:62px}
+.quick .btn.sky .arr{background:var(--navy)}
+
+/* strip */
+.strip{padding:22px var(--gr) 0 var(--g)}
+.marq{max-width:1360px;margin:0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;display:flex;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.run{display:flex;flex:none;align-items:center;gap:28px;padding:14px 14px;animation:marq 26s linear infinite;white-space:nowrap}
+.run span{font:800 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.run b{font-size:8px;color:var(--sky-d)}
+.marq:hover .run{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+
+/* motion and touch */
+header{transition:box-shadow .3s}
+header.lifted{box-shadow:0 10px 30px -18px #0c1d3a55}
+.links a.on{background-size:100% 2px}
+.btn:active{transform:scale(.97)}
+.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(36px)}
+.card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card:hover{box-shadow:0 30px 60px -34px #0c1d3a80}
+.card .img img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.05)}
+.cctl{display:none;align-items:center;justify-content:center;gap:16px;margin-top:16px;font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums}
+.cctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:18px;cursor:pointer}
+.cctl button:active{transform:scale(.94)}
+.exp-list li{transition:transform .3s,box-shadow .3s,border-color .3s}
+.exp-list li:hover{transform:translateX(6px);border-color:var(--sky-d);box-shadow:0 16px 40px -28px #0c1d3a66}
+.steps li{transition:background .3s,transform .3s}
+.steps li:hover{background:#ffffff17;transform:translateY(-4px)}
+.part-photo img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.meet:hover .meet-photo img,.part .wrap:hover .part-photo img{transform:scale(1.03)}
+.giant{transition:letter-spacing .8s cubic-bezier(.2,.7,.2,1)}
+footer:hover .giant{letter-spacing:.01em}
+
+/* meet: photo dissolves into a blurred copy of itself */
+.meet{position:relative;overflow:hidden;background:#3c5326;color:#fff;isolation:isolate;padding-block:clamp(72px,9vw,140px)}
+.meet-blur{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.meet-blur img{transform:scale(1.4);filter:blur(70px) brightness(.58) saturate(1.25)}
+.meet-photo{position:absolute;top:0;right:0;bottom:0;width:60%;margin:0;z-index:0}
+.meet-photo img{object-position:100% 35%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%),linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 32%);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.meet .wrap{position:relative;z-index:1}
+.meet-copy{max-width:560px}
+.meet h2,.meet .tag{color:#fff}
+.meet .lead{color:#e3ecd9;margin:18px 0 28px}
+.meet .slot{background:#ffffff14;border-color:#ffffff59;color:#e3ecd9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.meet .slot strong{color:#fff}
+.meet .pull{color:var(--sky)}
+.slot{border:1.5px dashed var(--sky-d);background:#ffffffb3;border-radius:10px;padding:18px 20px;margin:0 0 16px;color:var(--ink2);font-size:15px}
+.slot strong{display:block;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.pull{font:800 clamp(30px,2.8vw,40px)/1 var(--cond);text-transform:uppercase;margin:6px 0 20px}
+
+/* pillars */
+.ph2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.ph2 p{justify-self:end;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--tint)}
+.card .img{position:relative;aspect-ratio:4/5}
+.card .img img{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.card .txt{padding:0 24px 26px;margin-top:-64px;position:relative}
+.card h3{margin-bottom:10px}
+.card p{margin:0;font-size:16px;color:var(--ink2)}
+.card small{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.card.dark{background:var(--navy);color:#fff}
+.card.dark p{color:#cfd8e6}
+.card.dark h3{color:var(--sky)}
+.card.sky{background:var(--sky)}
+.card.sky p{color:var(--ink)}
+.c-golf img{object-position:55% 22%}
+.c-biz img{object-position:62% 40%}
+.c-life img{object-position:52% 50%}
+
+/* experiences */
+.exp{position:relative;overflow:hidden;background:#24331c;color:#fff;isolation:isolate}
+.exp-blur{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.exp-blur img{transform:scale(1.4);filter:blur(70px) brightness(.48) saturate(1.2)}
+.exp h2,.exp .tag{color:#fff}
+.exp .lead{color:#dfe8df}
+.exp-photo{position:absolute;top:0;right:0;bottom:0;width:46%;margin:0}
+.exp-photo{z-index:0}
+.exp-photo img{object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.exp .wrap{position:relative;z-index:1}
+.exp-head{max-width:760px}
+.exp-list{list-style:none;padding:0;margin:clamp(28px,3vw,44px) 0 0;display:grid;gap:12px;max-width:820px}
+.exp-list li{display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:center;padding:24px 26px;color:var(--ink);background:#fffffff0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px;border:1px solid var(--line)}
+.exp-list h3{font-size:clamp(30px,2.6vw,40px)}
+.exp-list p{margin:6px 0 0;font-size:16px;color:var(--ink2)}
+.status{display:inline-block;margin-top:10px;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--tint);padding:6px 9px;border-radius:5px}
+
+/* partnerships */
+.part .wrap{background:var(--navy);color:#fff;border-radius:18px;overflow:hidden;position:relative}
+.part-photo{position:relative;height:clamp(280px,38vw,520px)}
+.part-photo img{object-position:50% 38%;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
+.part-body{padding:0 clamp(24px,4vw,56px) clamp(32px,4vw,56px);margin-top:-110px;position:relative}
+.part-top{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.part h2{color:#fff}
+.part .tag{color:#fff}
+.part .lead{color:#cfd8e6}
+.example{font:800 clamp(26px,2.4vw,34px)/1.02 var(--cond);text-transform:uppercase;color:var(--sky);margin:0 0 24px;max-width:28em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.steps li{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:12px;padding:22px}
+.steps b{font:800 15px/1 var(--sans);color:var(--sky);display:block;margin-bottom:12px}
+.steps h3{font-size:clamp(28px,2.3vw,34px);margin-bottom:8px}
+.steps p{font-size:15px;margin:0;color:#cfd8e6}
+
+/* contact */
+.contact{background:linear-gradient(180deg,#fff 0,var(--sky) 20%,#97cdee 100%)}
+.contact .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,80px);align-items:start}
+.contact h2{font-size:clamp(64px,8vw,124px);margin-bottom:22px}
+.contact .lead{color:var(--ink)}
+form{background:#fff;border-radius:14px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;box-shadow:0 24px 60px -30px #0c1d3a66}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+form label{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+label .opt{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute)}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:var(--tint2);border:1.5px solid transparent;border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky-d);box-shadow:0 0 0 3px #6fb6e440}
+.err{font-size:13px;color:#b3261e}
+[aria-invalid=true]{border-color:#b3261e}
+.form-foot{grid-column:1/-1}
+.msg{grid-column:1/-1;border-radius:8px;padding:14px 16px;font-size:15px}
+.msg.bad{background:#fdecea;color:#7a1c14}
+.done{grid-column:1/-1;padding:24px 0}
+.done h3{margin-bottom:10px}
+
+footer{background:var(--navy);color:#cfd8e6;padding:56px var(--gr) 0 var(--g);overflow:hidden}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}
+footer .mark{color:#fff}
+footer .flag{background:#fff}
+footer h4{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);border-top:1px solid #ffffff1f;padding-top:20px}
+.giant{font:900 clamp(110px,27.5vw,560px)/.78 var(--cond);color:var(--sky);text-align:center;white-space:nowrap;margin:28px 0 -0.08em;letter-spacing:-.01em;user-select:none}
+
+@media(max-width:1100px){.links{gap:20px}.nav{gap:22px}}
+@media(max-width:980px){.links,.nav>.btn{display:none}.menu-btn{display:grid}}
+@media(max-width:899px){
+.hero{display:block;min-height:0;background:var(--navy)}
+.scene{bottom:auto;height:min(78svh,640px,175vw);overflow:hidden}
+.bg{inset:-2% -2% -2% -2%}
+.bg img{object-position:44% 50%}
+.word{top:52%;font-size:30vw}
+.golfer{right:10%;bottom:22%;height:62%}
+.hero-fade{inset:0 0 auto;height:min(78svh,640px,175vw);background:linear-gradient(180deg,#0c1d3a00 62%,#0c1d3a8c 84%,var(--navy))}
+.hero-inner{grid-template-columns:1fr;gap:18px;padding-top:calc(min(78svh,640px,175vw) - 150px)}
+.replay{top:14px}
+.quick{justify-self:stretch;width:100%}
+.ph2,.part-top,.contact .wrap{grid-template-columns:1fr}
+.ph2 p{justify-self:start}
+.meet{padding-top:0}
+.meet-photo{position:relative;width:auto;height:72vw;margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--g))}
+.meet-photo img{object-position:45% 35%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.meet .wrap{margin-top:-56px}
+.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--g)) calc(-1*var(--gr));padding-inline:var(--g) var(--gr);scroll-padding-inline:var(--g);scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 82%;scroll-snap-align:start;transform:none}
+.card .img{aspect-ratio:4/5}
+.cctl{display:flex}
+.exp-photo{position:relative;width:auto;height:56vw;margin:calc(-1*clamp(56px,7vw,112px)) calc(-1*var(--gr)) 0 calc(-1*var(--g))}
+.exp-photo img{-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.exp .wrap{margin-top:-60px}
+footer .wrap{grid-template-columns:1fr 1fr}
+footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+.steps{grid-template-columns:1fr}
+form{grid-template-columns:1fr}
+.exp-list li{grid-template-columns:1fr}
+.exp-list .btn{justify-self:start}
+.quick{grid-template-columns:1fr}
+.quick .btn{min-height:52px}
+}
+@media(max-width:420px){.ctas .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top" aria-label="65GROSS, back to top"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b><small>Golf · Business · Lifestyle</small></span></a>
+    <ul class="links">
+      <li><a href="#about">About Colline</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#partnerships">Partnerships</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn navy" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="top"><span class="mark"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b></span></span><button class="close" id="menuClose" aria-label="Close menu">&times;</button></div>
+  <ul>
+    <li><a href="#about">About Colline</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#partnerships">Partnerships</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn sky" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div>
+
+<main id="main">
+  <!-- HERO. Layers: course photo → giant wordmark → ball-flight tracer → Colline cutout → copy -->
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="scene" id="scene" aria-hidden="true">
+      <!-- IMAGE SLOT: hero background (img/hero-bg.webp, course photo by an Unsplash photographer, Unsplash licence) -->
+      <div class="layer bg"><img src="img/hero-bg.webp" srcset="img/hero-bg-sm.webp 1200w, img/hero-bg.webp 2400w" sizes="100vw" alt="" fetchpriority="high"></div>
+      <div class="layer word"><span style="--i:0">6</span><span style="--i:1">5</span><span style="--i:2">G</span><span style="--i:3">R</span><span style="--i:4">O</span><span style="--i:5">S</span><span style="--i:6">S</span></div>
+      <svg class="tracer" id="tracer"><path class="draw" id="arc" d=""/></svg>
+      <!-- IMAGE SLOT: Colline cutout (img/colline-cut.webp, transparent background) -->
+      <div class="layer golfer" id="golfer"><img src="img/colline-cut.webp" alt=""></div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <button class="replay" id="replay" type="button"><i aria-hidden="true">&#9654;</i>Replay the shot</button>
+    <div class="hero-inner">
+      <div>
+        <p class="brandline">Golf. Business. Lifestyle.</p>
+        <h1 id="h1">Where golf meets meaningful connections.</h1>
+        <p class="pos">A luxury golf and lifestyle platform connecting premium brands, ambitious business personalities and exceptional golf experiences.</p>
+        <div class="ctas">
+          <a class="btn navy" href="#experiences">Explore Experiences <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="quick" role="group" aria-label="Start an inquiry">
+        <div class="sel"><label for="quickType">I’d like to discuss</label>
+          <select id="quickType">
+            <option>Partnership</option>
+            <option>Private golf experience</option>
+            <option>Business golf outing</option>
+            <option>Brand event</option>
+          </select></div>
+        <a class="btn sky" href="#contact" id="quickGo">Start <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-label="What 65GROSS offers"><div class="marq"><div class="run"><span>Hosted rounds</span><b aria-hidden="true">●</b><span>Business golf</span><b aria-hidden="true">●</b><span>Brand experiences</span><b aria-hidden="true">●</b><span>Golf. Business. Lifestyle.</span><b aria-hidden="true">●</b></div><div class="run" aria-hidden="true"><span>Hosted rounds</span><b>●</b><span>Business golf</span><b>●</b><span>Brand experiences</span><b>●</b><span>Golf. Business. Lifestyle.</span><b>●</b></div></div></div>
+
+  <!-- MEET COLLINE -->
+  <section class="band meet" id="about" aria-labelledby="about-h">
+    <div class="meet-blur" aria-hidden="true"><img src="img/colline-sm.webp" alt="" loading="lazy"></div>
+    <!-- IMAGE SLOT: portrait -->
+    <figure class="meet-photo" data-slot="portrait">
+      <img src="img/colline-lg.webp" srcset="img/colline-sm.webp 800w, img/colline-lg.webp 1024w" sizes="(max-width:899px) 100vw, 60vw" alt="Colline Ajidra splashing a shot out of a greenside bunker" loading="lazy">
+    </figure>
+    <div class="rv wrap">
+      <div class="meet-copy">
+        <p class="tag">About Colline</p>
+        <h2 id="about-h">Meet Colline</h2>
+        <p class="lead">65GROSS is Colline Ajidra’s platform: a day on the course, shared with people worth knowing.</p>
+        <p class="pull">Colline Ajidra</p>
+        <!-- TEXT SLOT: approved biography -->
+        <div class="slot" data-slot="bio"><strong>Biography</strong>Colline’s approved bio goes here: his background, his connection to golf and why he started 65GROSS. Only confirmed details.</div>
+        <!-- TEXT SLOT: quote -->
+        <div class="slot" data-slot="quote"><strong>Quote</strong>A short, genuine quote from Colline in his own words.</div>
+        <a class="btn sky" href="#contact" data-inquiry="Private golf experience">Play a round with Colline <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOLF. BUSINESS. LIFESTYLE. -->
+  <section class="band pillars" aria-labelledby="pillars-h">
+    <div class="wrap">
+      <div class="rv ph2">
+        <h2 id="pillars-h">Golf. Business. Lifestyle.</h2>
+        <p class="lead">Three parts of one day: the round, the conversation it opens, and the time that follows.</p>
+      </div>
+      <div class="rv cards" id="cards" tabindex="0" aria-label="Golf, Business and Lifestyle cards">
+        <article class="card c-golf" data-slot="golf">
+          <div class="img"><img src="img/hero-lg.webp" srcset="img/hero-sm.webp 800w, img/hero-lg.webp 1006w" sizes="(max-width:899px) 100vw, 33vw" alt="Colline at the top of his backswing on the tee" loading="lazy"></div>
+          <div class="txt"><h3>Golf</h3><p>The round comes first. Eighteen holes set the pace for everything else.</p></div>
+        </article>
+        <article class="card dark c-biz" data-slot="business">
+          <div class="img"><img src="img/business-lg.webp" srcset="img/business-sm.webp 800w, img/business-lg.webp 1080w" sizes="(max-width:899px) 100vw, 33vw" alt="Two golfers sharing a laugh on the green during a tournament" loading="lazy"></div>
+          <div class="txt"><h3>Business</h3><p>Four hours side by side leave room for real conversation.</p><small>Photo: @aminahtwinphoto</small></div>
+        </article>
+        <article class="card sky c-life" data-slot="lifestyle">
+          <div class="img"><img src="img/lifestyle-lg.webp" srcset="img/lifestyle-sm.webp 800w, img/lifestyle-lg.webp 1600w" sizes="(max-width:899px) 100vw, 33vw" alt="Three golfers in matching sky-blue polos celebrating beside the water" loading="lazy"></div>
+          <div class="txt"><h3>Lifestyle</h3><p>The best moments are often between shots, and after the last putt.</p></div>
+        </article>
+      </div>
+      <div class="cctl"><button type="button" id="cPrev" aria-label="Previous card">&larr;</button><span id="cardPos">1 / 3</span><button type="button" id="cNext" aria-label="Next card">&rarr;</button></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section class="band exp" id="experiences" aria-labelledby="exp-h">
+    <!-- IMAGE SLOT: experiences -->
+    <div class="exp-blur" aria-hidden="true"><img src="img/round-sm.webp" alt="" loading="lazy"></div>
+    <figure class="exp-photo" data-slot="experiences">
+      <img src="img/round-lg.webp" srcset="img/round-sm.webp 800w, img/round-lg.webp 1006w" sizes="(max-width:899px) 100vw, 46vw" alt="Two golfers on an elevated tee framed by tall trees, one mid-swing" loading="lazy">
+    </figure>
+    <div class="wrap">
+      <div class="rv exp-head">
+        <p class="tag">Experiences</p>
+        <h2 id="exp-h">Spend a day on the course</h2>
+        <p class="lead" style="margin-top:20px">Each 65GROSS experience is shaped around who is playing and what the day should achieve. Tell us what you have in mind and we’ll plan it together.</p>
+      </div>
+      <ul class="rv exp-list">
+        <li>
+          <div><h3>A hosted round</h3><p>Play a private round with Colline, at a pace that leaves time to talk.</p><span class="status">In development</span></div>
+          <a class="btn navy" href="#contact" data-inquiry="Private golf experience">Discuss a private golf experience <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <div><h3>A business golf outing</h3><p>Bring your team or your clients for a day of golf with time built in to connect.</p><span class="status">In development</span></div>
+          <a class="btn navy" href="#contact" data-inquiry="Business golf outing">Plan a business outing <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </li>
+        <li>
+          <div><h3>A brand event on the course</h3><p>Put your brand where your guests want to be, from the first tee to the clubhouse.</p><span class="status">In development</span></div>
+          <a class="btn navy" href="#contact" data-inquiry="Brand event">Discuss a brand event <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIPS -->
+  <section class="band part" id="partnerships" aria-labelledby="part-h">
+    <div class="wrap">
+      <!-- IMAGE SLOT: partnerships -->
+      <figure class="part-photo" data-slot="partnerships" style="margin:0">
+        <img src="img/tournament-lg.webp" srcset="img/tournament-sm.webp 800w, img/tournament-lg.webp 1600w" sizes="(max-width:1360px) 92vw, 1360px" alt="A group of five golfers posing together on the tee during tournament week" loading="lazy">
+      </figure>
+      <div class="rv part-body">
+        <div class="part-top">
+          <div><p class="tag">Partnerships</p><h2 id="part-h">For brands that belong on the course</h2></div>
+          <div>
+            <p class="lead">65GROSS works with premium brands, sponsors and business hosts who want to meet the right people in the right setting.</p>
+            <a class="btn sky" href="#contact" data-inquiry="Partnership">Discuss a Partnership <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <p class="example">For example: your brand hosts a small group of clients for a private round, followed by time together to connect.</p>
+        <ol class="steps">
+          <li><b>1</b><h3>Shape the day</h3><p>Together we choose the course, the guests and the moments your brand should own.</p></li>
+          <li><b>2</b><h3>Play the round</h3><p>Your clients spend the round with you and Colline, away from meeting rooms.</p></li>
+          <li><b>3</b><h3>Stay for the conversation</h3><p>Time after golf, over food and drinks, turns a good day into a lasting relationship.</p></li>
+        </ol>
+        <!-- Partner logos and testimonials go here once approved assets are supplied. -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div>
+        <p class="tag">Contact</p>
+        <h2 id="contact-h">Let’s meet on the course.</h2>
+        <p class="lead">Tell us a little about yourself and what you have in mind. Colline reads every message.</p>
+      </div>
+      <form class="rv" id="form" novalidate>
+        <p hidden><label>Leave this empty <input name="_gotcha"></label></p>
+        <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="name-err"></span></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-err"></span></div>
+        <div class="f"><label for="org">Organization <span class="opt">(optional)</span></label><input id="org" name="organization" autocomplete="organization"></div>
+        <div class="f"><label for="inquiry">Inquiry type</label>
+          <select id="inquiry" name="inquiry" required>
+            <option value="">Choose one</option>
+            <option>Partnership</option>
+            <option>Private golf experience</option>
+            <option>Business golf outing</option>
+            <option>Brand event</option>
+            <option>Something else</option>
+          </select><span class="err" id="inquiry-err"></span></div>
+        <div class="f full"><label for="message">Message</label><textarea id="message" name="message" required></textarea><span class="err" id="message-err"></span></div>
+        <div class="msg" id="formMsg" role="status" aria-live="polite" hidden></div>
+        <div class="form-foot"><button class="btn navy" type="submit" id="send">Send inquiry <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="mark"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b><small>Golf · Business · Lifestyle</small></span></span>
+      <p style="margin-top:18px;max-width:32ch">A luxury golf and lifestyle platform connecting premium brands, ambitious business personalities and exceptional golf experiences.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About Colline</a></li><li><a href="#experiences">Experiences</a></li><li><a href="#partnerships">Partnerships</a></li></ul></div>
+    <div><h4>Get in touch</h4><ul><li><a href="#contact">Contact</a></li><li><a href="#contact" data-inquiry="Partnership">Partner with 65GROSS</a></li><li><a href="#top">Back to top</a></li></ul></div>
+    <div class="legal"><span>© 2026 65GROSS. All rights reserved.</span><span>Golf. Business. Lifestyle.</span></div>
+  </div>
+  <div class="giant" aria-hidden="true">65GROSS</div>
+</footer>
+
+<script>
+{
+  // Paste your Formspree endpoint here (e.g. 'https://formspree.io/f/abcdwxyz'). Until then the form says it is not connected.
+  const FORM_ENDPOINT = '';
+
+  const drawer = document.getElementById('drawer');
+  const openBtn = document.getElementById('menuOpen');
+  const closeBtn = document.getElementById('menuClose');
+  const openMenu = () => { drawer.hidden = false; openBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; closeBtn.focus(); };
+  const closeMenu = (back) => { drawer.hidden = true; openBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; if (back) openBtn.focus(); };
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeMenu(true));
+  drawer.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu(true);
+    if (e.key === 'Tab') {
+      const f = drawer.querySelectorAll('a,button'); const first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+  window.addEventListener('resize', () => { if (innerWidth > 980 && !drawer.hidden) closeMenu(false); });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('top'), arc = document.getElementById('arc'), tracer = document.getElementById('tracer'), golfer = document.getElementById('golfer');
+
+  // Ball-flight tracer: from the ball at Colline's feet, high over the wordmark, down to the flag
+  const drawArc = () => {
+    const H = hero.getBoundingClientRect(), G = golfer.getBoundingClientRect(), m = innerWidth < 900;
+    const x0 = G.left - H.left + G.width * .18, y0 = G.bottom - H.top - G.height * .01;
+    const x2 = H.width * (m ? .46 : .45), y2 = H.height * (m ? .66 : .70);
+    const cx = x0 - (x0 - x2) * .25, cy = G.top - H.top - G.height * (m ? .55 : .7);
+    arc.setAttribute('d', `M${x0},${y0} Q${cx},${cy} ${x2},${y2}`);
+    arc.style.setProperty('--len', Math.ceil(arc.getTotalLength()) + 2);
+  };
+  const shoot = () => { if (reduce) { tracer.classList.add('go'); return; } tracer.classList.remove('go'); void tracer.getBoundingClientRect(); tracer.classList.add('go'); };
+  const heroRO = new ResizeObserver(drawArc); heroRO.observe(hero);
+  setTimeout(shoot, 700);
+  document.getElementById('replay').addEventListener('click', shoot);
+  document.getElementById('scene').addEventListener('click', shoot);
+
+  // Depth: layers follow the pointer on desktop and drift with scroll everywhere
+  if (!reduce) {
+    if (matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2);
+        hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2);
+      });
+      hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+    }
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); hero.style.setProperty('--sy', y + 'px'); ticking = false; });
+    }, { passive: true });
+  }
+
+  // Header lifts once the page scrolls; nav marks the section in view
+  const head = document.querySelector('header');
+  const onScroll = () => head.classList.toggle('lifted', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const navLinks = [...document.querySelectorAll('.links a')];
+  const secIO = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['about','experiences','partnerships','contact'].forEach(id => secIO.observe(document.getElementById(id)));
+
+  // Reveal sections that start below the fold as they arrive
+  if (!reduce && 'IntersectionObserver' in window) {
+    const items = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight);
+    items.forEach(el => el.classList.add('pre'));
+    const rvIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.remove('pre'); rvIO.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => rvIO.observe(el));
+  }
+
+  // Pillar cards: swipe on phones, with buttons and a position readout
+  const track = document.getElementById('cards'), cardEls = [...track.children], pos = document.getElementById('cardPos');
+  const cur = () => { const L = track.getBoundingClientRect().left; let best = 0, d = 1e9; cardEls.forEach((c, i) => { const dd = Math.abs(c.getBoundingClientRect().left - L); if (dd < d) { d = dd; best = i; } }); return best; };
+  const go = i => cardEls[Math.max(0, Math.min(cardEls.length - 1, i))].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+  document.getElementById('cPrev').addEventListener('click', () => go(cur() - 1));
+  document.getElementById('cNext').addEventListener('click', () => go(cur() + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+  track.addEventListener('scroll', () => { pos.textContent = (cur() + 1) + ' / ' + cardEls.length; }, { passive: true });
+
+  // Cards lean toward the pointer on desktop
+  if (!reduce && matchMedia('(pointer: fine)').matches) cardEls.forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -5 + 'deg'); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 6 + 'deg'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  // Carry intent into the form
+  const sel = document.getElementById('inquiry');
+  const preset = v => {
+    sel.value = v;
+    sel.removeAttribute('aria-invalid'); document.getElementById('inquiry-err').textContent = '';
+    setTimeout(() => document.getElementById('name').focus({ preventScroll: true }), 450);
+  };
+  document.querySelectorAll('[data-inquiry]').forEach(a => a.addEventListener('click', () => preset(a.dataset.inquiry)));
+  document.getElementById('quickGo').addEventListener('click', () => preset(document.getElementById('quickType').value));
+
+  // Form
+  const form = document.getElementById('form');
+  const msg = document.getElementById('formMsg');
+  const send = document.getElementById('send');
+  const checks = {
+    name: v => v.trim() ? '' : 'Please add your name.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please add a valid email address.',
+    inquiry: v => v ? '' : 'Please choose an inquiry type.',
+    message: v => v.trim().length >= 10 ? '' : 'Please add a short message.'
+  };
+  const show = (cls, text) => { msg.className = 'msg ' + cls; msg.textContent = text; msg.hidden = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let firstBad = null;
+    for (const id in checks) {
+      const el = document.getElementById(id); const err = checks[id](el.value);
+      document.getElementById(id + '-err').textContent = err;
+      if (err) { el.setAttribute('aria-invalid','true'); firstBad = firstBad || el; } else el.removeAttribute('aria-invalid');
+    }
+    if (firstBad) { firstBad.focus(); return; }
+    if (!FORM_ENDPOINT) { show('bad', 'This form is not connected to an inbox yet, so your message was not sent.'); return; }
+    send.disabled = true; send.textContent = 'Sending…';
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error(res.status);
+      form.innerHTML = '<div class="done" role="status"><h3>Thank you. Your message is on its way.</h3><p>Colline will be in touch soon.</p></div>';
+    } catch (err) {
+      show('bad', 'Sorry, your message could not be sent. Please try again in a moment.');
+      send.disabled = false; send.innerHTML = 'Send inquiry <span class="arr" aria-hidden="true">&rarr;</span>';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
