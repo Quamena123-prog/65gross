@@ -254,7 +254,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky-d);b
 .done h3{margin-bottom:10px}
 
 footer{background:var(--navy);color:#cfd8e6;padding:56px var(--gr) 0 var(--g);overflow:hidden}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:32px 48px}
+.social a{display:flex;align-items:center;gap:12px;min-height:40px}
+.social svg{flex:none;width:38px;height:38px;padding:9px;border-radius:10px;background:#ffffff12;fill:var(--sky);transition:background .25s,fill .25s,transform .25s}
+.social a:hover svg{background:var(--sky);fill:var(--navy);transform:translateY(-2px)}
+.social span{display:flex;flex-direction:column;line-height:1.2}
+.social small{font-size:12px;color:var(--mute)}
 footer .mark{color:#fff}
 footer .flag{background:#fff}
 footer h4{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
@@ -292,6 +297,8 @@ footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space
 .exp-photo img{-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
 .exp .wrap{margin-top:-60px}
 footer .wrap{grid-template-columns:1fr 1fr}
+footer .wrap>div:nth-child(4){grid-column:1/-1}
+.social{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 footer .wrap>div:first-child{grid-column:1/-1}
 }
 @media(max-width:640px){
@@ -514,6 +521,11 @@ form{grid-template-columns:1fr}
     </div>
     <div><h4>Explore</h4><ul><li><a href="#about">About Colline</a></li><li><a href="#experiences">Experiences</a></li><li><a href="#partnerships">Partnerships</a></li></ul></div>
     <div><h4>Get in touch</h4><ul><li><a href="#contact">Contact</a></li><li><a href="#contact" data-inquiry="Partnership">Partner with 65GROSS</a></li><li><a href="#top">Back to top</a></li></ul></div>
+    <div><h4>Follow</h4><ul class="social">
+      <li><a href="https://www.instagram.com/65gross" target="_blank" rel="noopener" aria-label="65GROSS on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.2c-3.1 0-3.5 0-4.7.1-1 0-1.6.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.6.7-.7 1.1-.1.4-.3.9-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1 .2 1.6.3 1.9.2.5.4.8.7 1.1.3.3.7.6 1.1.7.4.1.9.3 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1 0 1.6-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.6-.7.7-1.1.1-.4.3-.9.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1-.2-1.6-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.7-.6-1.1-.7-.4-.1-.9-.3-1.9-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.4a4.2 4.2 0 110 8.4 4.2 4.2 0 010-8.4zm0 2.2a2 2 0 100 4 2 2 0 000-4zm4.4-3.6a1 1 0 110 2 1 1 0 010-2z"/></svg><span>@65gross<small>Instagram</small></span></a></li>
+      <li><a href="https://www.facebook.com/65gross" target="_blank" rel="noopener" aria-label="65GROSS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-7.6h2.6l.4-3h-3v-1.9c0-.9.3-1.5 1.5-1.5h1.6V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6v7.6C5.6 21.2 2 17 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10c0 5-3.6 9.2-8.5 9.9z"/></svg><span>65gross<small>Facebook</small></span></a></li>
+      <li><a href="https://x.com/65gross" target="_blank" rel="noopener" aria-label="65GROSS on X, formerly Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg><span>@65gross<small>X (Twitter)</small></span></a></li>
+    </ul></div>
     <div class="legal"><span>© 2026 65GROSS. All rights reserved.</span><span>Golf. Business. Lifestyle.</span></div>
   </div>
   <div class="giant" aria-hidden="true">65GROSS</div>
