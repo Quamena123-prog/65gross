@@ -70,17 +70,34 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#f
 .links a:hover{background-size:100% 2px}
 .nav .btn{min-height:44px}
 .nav .btn .arr{width:30px;height:30px}
-.menu-btn{display:none;width:46px;height:46px;border:0;border-radius:8px;background:var(--navy);cursor:pointer;color:#fff;place-items:center}
-.menu-btn span{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
-.drawer{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--g);display:flex;flex-direction:column}
-.drawer .top{display:flex;align-items:center;justify-content:space-between;height:52px}
+.menu-btn{display:none;position:relative;width:46px;height:46px;border:0;border-radius:10px;background:var(--navy);cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,.7,.3,1.4),background-color .35s,color .35s}
+.menu-btn i{position:absolute;left:13px;height:2px;border-radius:2px;background:currentColor;transition:top .25s .2s cubic-bezier(.6,0,.2,1),transform .25s cubic-bezier(.6,0,.2,1),width .25s,opacity .15s}
+.menu-btn i:nth-child(1){top:16px;width:20px}
+.menu-btn i:nth-child(2){top:22px;width:14px}
+.menu-btn i:nth-child(3){top:28px;width:20px}
+.menu-btn:hover i:nth-child(2){width:20px}
+.menu-btn:active{transform:scale(.88)}
+.menu-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 currentColor;opacity:0}
+.menu-btn.tap::after{animation:ring .5s ease-out}
+@keyframes ring{0%{opacity:.5;box-shadow:0 0 0 0 currentColor}100%{opacity:0;box-shadow:0 0 0 14px currentColor}}
+.menu-btn.x i{transition:top .25s cubic-bezier(.6,0,.2,1),transform .25s .2s cubic-bezier(.3,.7,.3,1.3),width .25s,opacity .15s}
+.menu-btn.x i:nth-child(1){top:22px;width:20px;transform:rotate(45deg)}
+.menu-btn.x i:nth-child(2){opacity:0;width:0}
+.menu-btn.x i:nth-child(3){top:22px;width:20px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;padding:env(safe-area-inset-top,0px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--g);display:flex;flex-direction:column;clip-path:circle(0 at var(--cx,90%) var(--cy,38px));transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.drawer.open{clip-path:circle(150% at var(--cx,90%) var(--cy,38px))}
+.drawer .top{display:flex;align-items:center;justify-content:space-between;height:var(--nav)}
+.drawer li,.drawer>.btn{opacity:0;transform:translateY(28px);transition:opacity .3s,transform .3s}
+.drawer.open li,.drawer.open>.btn{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms + 220ms),transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms + 220ms)}
+.drawer li a{transition:color .2s,padding-left .3s cubic-bezier(.2,.7,.2,1)}
+.drawer li a:hover,.drawer li a:focus-visible{padding-left:10px}
 .drawer .mark{color:#fff}
 .drawer .flag{background:#fff}
 .drawer ul{list-style:none;margin:auto 0;padding:0}
 .drawer li a{display:block;font:800 clamp(52px,15vw,80px)/1 var(--cond);text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff22}
 .drawer li a:hover{color:var(--sky)}
 .drawer .btn{align-self:stretch;margin-top:24px}
-.close{width:46px;height:46px;border-radius:8px;border:0;background:var(--sky);font:400 28px/1 var(--sans);color:var(--navy);cursor:pointer}
+.drawer .menu-btn{display:block;background:var(--sky);color:var(--navy)}
 
 /* hero: real course photo, giant wordmark on the horizon, Colline cut out in front; layers drift at different depths */
 .hero{position:relative;overflow:hidden;margin-top:calc(-1*var(--nav));min-height:min(100svh,996px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#6f8f4f;--px:0;--py:0;--sy:0px;isolation:isolate}
@@ -327,19 +344,19 @@ form{grid-template-columns:1fr}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn navy" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
-    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
   </nav>
 </header>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="top"><span class="mark"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b></span></span><button class="close" id="menuClose" aria-label="Close menu">&times;</button></div>
+  <div class="top"><span class="mark"><i class="flag" aria-hidden="true"></i><span><b>65GROSS</b></span></span><button class="menu-btn" id="menuClose" aria-label="Close menu"><i></i><i></i><i></i></button></div>
   <ul>
-    <li><a href="#about">About Colline</a></li>
-    <li><a href="#experiences">Experiences</a></li>
-    <li><a href="#partnerships">Partnerships</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li style="--i:0"><a href="#about">About Colline</a></li>
+    <li style="--i:1"><a href="#experiences">Experiences</a></li>
+    <li style="--i:2"><a href="#partnerships">Partnerships</a></li>
+    <li style="--i:3"><a href="#contact">Contact</a></li>
   </ul>
-  <a class="btn sky" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
+  <a class="btn sky" style="--i:4" href="#contact" data-inquiry="Partnership">Partner with 65GROSS <span class="arr" aria-hidden="true">&rarr;</span></a>
 </div>
 
 <main id="main">
@@ -540,8 +557,21 @@ form{grid-template-columns:1fr}
   const drawer = document.getElementById('drawer');
   const openBtn = document.getElementById('menuOpen');
   const closeBtn = document.getElementById('menuClose');
-  const openMenu = () => { drawer.hidden = false; openBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; closeBtn.focus(); };
-  const closeMenu = (back) => { drawer.hidden = true; openBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; if (back) openBtn.focus(); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tap = b => { b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap'); };
+  let menuT = 0;
+  const openMenu = () => {
+    clearTimeout(menuT); tap(openBtn); openBtn.classList.add('x');
+    const r = openBtn.getBoundingClientRect();
+    drawer.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); drawer.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
+    closeBtn.classList.add('x'); drawer.hidden = false; void drawer.offsetWidth; drawer.classList.add('open');
+    openBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; closeBtn.focus({ preventScroll: true });
+  };
+  const closeMenu = (back) => {
+    if (drawer.hidden) return; tap(closeBtn); closeBtn.classList.remove('x'); openBtn.classList.remove('x');
+    menuT = setTimeout(() => { drawer.classList.remove('open'); menuT = setTimeout(() => { drawer.hidden = true; }, still ? 0 : 560); }, still ? 0 : 180);
+    openBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; if (back) openBtn.focus({ preventScroll: true });
+  };
   openBtn.addEventListener('click', openMenu);
   closeBtn.addEventListener('click', () => closeMenu(true));
   drawer.addEventListener('keydown', e => {
